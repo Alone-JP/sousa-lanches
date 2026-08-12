@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Sousa lanches - Hambúrgueres artesanais, combos e pedidos online."
+    >
+
+    <title>Sousa Lanches | Hambúrgueres Artesanais</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            SOUSA<span>LANCHES</span>
+        </div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#cardapio">Cardápio</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+
+        <button class="btn-carrinho" id="btn-carrinho">
+            🛒
+            <span id="quantidade-carrinho">0</span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <section id="inicio" class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    HAMBÚRGUER ARTESANAL
+                </p>
+
+                <h1>
+                    Sabor que
+                    <span>marca.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Hambúrgueres artesanais preparados com ingredientes
+                    selecionados, muito sabor e combinações irresistíveis.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#cardapio" class="btn-primary">
+                        Ver cardápio
+                    </a>
+
+                    <a href="#contato" class="btn-secondary">
+                        Fazer pedido
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section><section id="cardapio" class="cardapio">
+
+    <div class="section-title">
+        <p>NOSSO CARDÁPIO</p>
+
+        <h2>
+            Escolha seu
+            <span>favorito</span>
+        </h2>
+
+        <div class="linha"></div>
+    </div>
+
+    <div class="produtos-container">
+
+        <article class="produto-card">
+
+            <div class="produto-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                    alt="Hambúrguer clássico"
+                >
+            </div>
+
+            <div class="produto-info">
+
+                <h3>Clássico da Casa</h3>
+
+                <p>
+                    Pão brioche, carne artesanal, queijo,
+                    alface, tomate e molho especial.
+                </p>
+
+                <div class="produto-footer">
+
+                    <strong>R$ 24,90</strong>
+
+                    <button
+                        class="btn-adicionar"
+                        data-nome="Clássico da Casa"
+                        data-preco="24.90"
+                    >
+                        Adicionar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="produto-card">
+
+            <div class="produto-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80"
+                    alt="Hambúrguer bacon"
+                >
+            </div>
+
+            <div class="produto-info">
+
+                <h3>Bacon Supreme</h3>
+
+                <p>
+                    Carne artesanal, cheddar, bacon crocante,
+                    cebola caramelizada e molho especial.
+                </p>
+
+                <div class="produto-footer">
+
+                    <strong>R$ 29,90</strong>
+
+                    <button
+                        class="btn-adicionar"
+                        data-nome="Bacon Supreme"
+                        data-preco="29.90"
+                    >
+                        Adicionar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="produto-card">
+
+            <div class="produto-imagem">
+                <img
+                    src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80"
+                    alt="Hambúrguer duplo"
+                >
+            </div>
+
+            <div class="produto-info">
+
+                <h3>Duplo Insano</h3>
+
+                <p>
+                    Dois burgers artesanais, cheddar duplo,
+                    bacon, cebola e molho da casa.
+                </p>
+
+                <div class="produto-footer">
+
+                    <strong>R$ 34,90</strong>
+
+                    <button
+                        class="btn-adicionar"
+                        data-nome="Duplo Insano"
+                        data-preco="34.90"
+                    >
+                        Adicionar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+    </main>
+    <!-- =========================
+     CARRINHO LATERAL
+========================= -->
+
+<div class="carrinho-overlay" id="carrinho-overlay"></div>
+
+<aside class="carrinho-lateral" id="carrinho-lateral">
+
+    <div class="carrinho-header">
+
+        <h2>Seu pedido</h2>
+
+        <button id="fechar-carrinho">
+            ✕
+        </button>
+
+    </div>
+
+    <div class="carrinho-itens" id="carrinho-itens">
+
+        <p class="carrinho-vazio">
+            Seu carrinho está vazio.
+        </p>
+
+    </div>
+
+    <div class="carrinho-footer">
+
+        <div class="carrinho-total">
+
+            <span>Total</span>
+
+            <strong id="valor-total">
+                R$ 0,00
+            </strong>
+
+        </div>
+
+        <button class="btn-finalizar" id="btn-finalizar">
+            Finalizar pedido
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- =========================
+     CHECKOUT
+========================= -->
+
+<div class="checkout-overlay" id="checkout-overlay">
+
+    <div class="checkout">
+
+        <div class="checkout-header">
+
+            <h2>Finalizar pedido</h2>
+
+            <button id="fechar-checkout">
+                ✕
+            </button>
+
+        </div>
+
+
+        <form id="form-pedido">
+
+            <div class="campo">
+
+                <label for="nome">
+                    Seu nome
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label>
+                    Como deseja receber?
+                </label>
+
+                <div class="opcoes-entrega">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="entrega"
+                            value="Entrega"
+                            checked
+                        >
+                        Entrega
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="entrega"
+                            value="Retirada"
+                        >
+                        Retirada
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="campo" id="campo-endereco">
+
+                <label for="endereco">
+                    Endereço
+                </label>
+
+                <input
+                    type="text"
+                    id="endereco"
+                    placeholder="Rua, número e bairro"
+                >
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="pagamento">
+                    Forma de pagamento
+                </label>
+
+                <select id="pagamento" required>
+
+                    <option value="">
+                        Selecione
+                    </option>
+
+                    <option value="Pix">
+                        Pix
+                    </option>
+
+                    <option value="Dinheiro">
+                        Dinheiro
+                    </option>
+
+                    <option value="Cartão">
+                        Cartão
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="campo">
+
+                <div class="campo campo-troco" id="campo-troco">
+
+    <label for="troco">
+        Troco para quanto?
+    </label>
+
+    <input
+        type="number"
+        id="troco"
+        placeholder="Ex: 100"
+        min="0"
+        step="0.01"
+    >
+
+</div>
+
+                <label for="observacao">
+                    Observações
+                </label>
+
+                <textarea
+                    id="observacao"
+                    placeholder="Ex: sem cebola, retirar molho..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn-enviar-pedido"
+            >
+                Enviar pedido pelo WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
